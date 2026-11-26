@@ -327,7 +327,7 @@ header .navbar {
 }
 .navbar .navbar-toggler-icon:after {
 	content: '\f0c9';
-	color: #a4c639;
+	color: #B58B5A;
 	font-size: 18px;
 	line-height: 26px;
 	font-family: 'FontAwesome';
@@ -1333,7 +1333,7 @@ footer .contact-form button.filled-button:hover {
 	.navbar .navbar-nav .nav-link.current,
 	.navbar .navbar-nav .nav-link.show,
 	.navbar .navbar-nav .show>.nav-link {
-		color: #a4c639!important;
+		color: #B58B5A!important;
 		border-bottom: none!important;
 	}
 }
