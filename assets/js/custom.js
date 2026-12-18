@@ -141,5 +141,38 @@ jQuery( document ).ready(function( $ ) {
         });
         }
     })
+
+       // ===== Send form submissions to Google Sheets =====
+    var SHEET_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+    function connectForm($form, source) {
+        $form.on('submit', function (e) {
+            e.preventDefault();
+            var $btn = $form.find('button[type="submit"]');
+            var original = $btn.text();
+            $btn.prop('disabled', true).text('Sending...');
+
+            var data = new FormData(this);
+            data.append('source', source);
+
+            fetch(SHEET_URL, { method: 'POST', body: data })
+                .then(function () {
+                    $form[0].reset();
+                    $btn.text('Message Sent!');
+                })
+                .catch(function () {
+                    $btn.text('Error, please try again');
+                })
+                .finally(function () {
+                    setTimeout(function () {
+                        $btn.prop('disabled', false).text(original);
+                    }, 3000);
+                });
+        });
+    }
+
+    var page = location.pathname.split('/').pop() || 'index.html';
+    $('.callback-form form').each(function () { connectForm($(this), page + ' - main form'); });
+    $('footer form').each(function () { connectForm($(this), page + ' - footer'); }); 
  
 });
