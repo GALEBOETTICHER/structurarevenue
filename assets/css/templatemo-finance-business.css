@@ -1186,6 +1186,27 @@ footer .contact-form button.filled-button:hover {
   margin-bottom: 0px;
 }
 
+/* Bulleted lists inside the service tabs */
+#tabs .tabs-content ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+#tabs .tabs-content ul li {
+  display: list-item;
+  width: auto;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #7a7a7a;
+  line-height: 26px;
+}
+/* Tier headings (Basic Company Setup, etc.) */
+#tabs .tabs-content p strong {
+  display: inline-block;
+  margin-top: 10px;
+  color: #1e1e1e;
+}
+
 
 
 /* Contact Information */
